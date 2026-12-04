@@ -1,4 +1,5 @@
 use colored::Colorize;
+use chrono::Datelike;
 
 /// See the 1st arg user entered as a date
 fn main(){
@@ -38,4 +39,19 @@ fn main(){
     // Get the difference in days between today and target
     let difference = target.signed_duration_since(today).num_days();
     println!("Difference in days: {}", difference.to_string().bright_blue());
+
+    // Get the day of week for the target date
+    let week = target.weekday();
+    let week_str = {
+        match week {
+            chrono::Weekday::Mon => "Monday",
+            chrono::Weekday::Tue => "Tuesday",
+            chrono::Weekday::Wed => "Wednesday",
+            chrono::Weekday::Thu => "Thursday",
+            chrono::Weekday::Fri => "Friday",
+            chrono::Weekday::Sat => "Saturday",
+            chrono::Weekday::Sun => "Sunday",
+        }
+    };
+    println!("Target date is: {}", week_str.to_string().bright_blue());
 }
