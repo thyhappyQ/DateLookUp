@@ -14,10 +14,21 @@ fn main(){
 
     // Get the date for both today and target
     let today = chrono::Local::now().date_naive();
-    let target = chrono::NaiveDate::parse_from_str(&target_date, "%Y-%m-%d");
+    let mut target = chrono::NaiveDate::parse_from_str(&target_date, "%Y-%m-%d");
 
     if target.is_err(){
-        println!("{}","Invalid date format. Please use YYYY-MM-DD.".bright_red());
+        target = chrono::NaiveDate::parse_from_str(&target_date, "%Y.%m.%d");
+    }
+
+    if target.is_err(){
+        target = chrono::NaiveDate::parse_from_str(&target_date, "%Y/%m/%d");
+    }
+
+    if target.is_err(){
+        const LEGAL_FORMATS: [&str; 3] = ["YYYY-MM-DD", "YYYY.MM.DD", "YYYY/MM/DD"];
+        println!("{}{}",
+        "Invalid date format. Please use one of the following formats:\n".bright_red(),
+        LEGAL_FORMATS.join("\n").bright_yellow());
         return;
     }
     let target = target.unwrap();
